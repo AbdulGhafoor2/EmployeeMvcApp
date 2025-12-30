@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Employees List";
+    Layout = null;
+   
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+<div class="container mt-4">
+    <h2>Employees</h2>
+    <table id="employeeTable" class="table table-striped table-bordered">
+        <thead>
+            <tr>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>CNIC</th>
+                <th>Father Name</th>
+            </tr>
+        </thead>
+        <tbody>
+           
+        </tbody>
+    </table>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $.ajax({
+            url: '/Employees/GetAll',
+            type: 'GET',
+            dataType: 'json',
+            success: function (data) {
+                var tbody = $('#employeeTable tbody');
+                tbody.empty();
+                $.each(data, function (i, emp) {
+                    var tr = $('<tr>');
+                    tr.append($('<td>').text(emp.firstName));
+                    tr.append($('<td>').text(emp.lastName));
+                    tr.append($('<td>').text(emp.cnic));
+                    tr.append($('<td>').text(emp.fatherName));
+                    tbody.append(tr);
+                });
+            },
+            error: function (xhr, status, error) {
+                console.error('Error:', error);
+                alert('Unable to load employee data.');
+            }
+        });
+    });
+</script>
